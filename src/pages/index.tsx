@@ -1,0 +1,15 @@
+export { default as NotFound } from './404';
+export { default as Administration } from './administration';
+export { default as Applications } from './applications';
+export { default as CompanyMaangement } from './company-management';
+export { default as CreateJob } from './create-job';
+export { default as Dashboard } from './dashboard';
+export { default as EditJob } from './edit-job';
+export { default as ForgotPassword } from './forgot-password';
+export { default as Home } from './home';
+export { default as Jobs } from './jobs';
+export { default as Notifications } from './notifications';
+export { default as Profile } from './profile';
+export { default as Register } from './register';
+export { default as TeamManagement } from './team-management';
+export { default as ViewJob } from './view-job';

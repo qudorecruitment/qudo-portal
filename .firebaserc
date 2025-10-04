@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "default": "qudoapp-ab570"
+  },
+  "targets": {
+    "qudoapp-ab570": {
+      "hosting": {
+        "portal-dev": [
+          "qudo-web-dev"
+        ]
+      }
+    }
+  },
+  "etags": {},
+  "dataconnectEmulatorConfig": {}
+}

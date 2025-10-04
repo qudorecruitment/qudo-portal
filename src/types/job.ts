@@ -1,0 +1,51 @@
+import { Application } from '@/types/application';
+import { City } from '@/types/city';
+import { ContractType } from '@/types/contract-type';
+import { JobStatus } from '@/types/job-status';
+import { LocationType } from '@/types/location-type';
+import { Referral } from '@/types/referral';
+import { Sector } from '@/types/sector';
+import { User } from '@/types/user';
+import { Company } from './company';
+import { JobFavourite } from './job-favourite';
+import { JobStatusHistory } from './job-status-history';
+import { JobView } from './job-view';
+
+export interface Job {
+	id: string;
+	code: string;
+	title: string;
+	short_description: string;
+	description: string;
+	company_id: number;
+	city_id: number;
+	sector_id: number;
+	contract_type_id: number;
+	job_status_id: number;
+	location_type_id: number;
+	min_salary: string;
+	min_salary_value: number;
+	max_salary?: string;
+	max_salary_value?: number;
+	initial_application_status_id?: number;
+	key_skill_1?: string | null;
+	key_skill_2?: string | null;
+	key_skill_3?: string | null;
+	key_skill_4?: string | null;
+	key_skill_5?: string | null;
+	created_by: string;
+	is_deleted: boolean;
+
+	Referrals: Referral[];
+	Applications: Application[];
+	Company: Company;
+	City: City;
+	Sector: Sector;
+	ContractType: ContractType;
+	JobStatus: JobStatus;
+	LocationType: LocationType;
+	CreatedBy: User;
+	JobStatusHistory: JobStatusHistory[];
+	JobViews: JobView[];
+	JobFavourites: JobFavourite[];
+}
