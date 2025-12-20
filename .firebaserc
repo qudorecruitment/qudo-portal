@@ -1,12 +1,12 @@
 {
   "projects": {
-    "default": "qudoapp-ab570"
+    "default": "qudo-558c5"
   },
   "targets": {
-    "qudoapp-ab570": {
+    "qudo-558c5": {
       "hosting": {
-        "portal-dev": [
-          "qudo-web-dev"
+        "qudo-portal": [
+          "qudo-portal"
         ]
       }
     }
