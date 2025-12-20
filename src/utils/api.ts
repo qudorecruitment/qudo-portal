@@ -1,3 +1,4 @@
+import { auth } from '@/firebase';
 import axios, { AxiosError } from 'axios';
 import { APIResult } from '../types/api-result';
 
@@ -10,7 +11,23 @@ const AxiosInstance = axios.create({
 	},
 });
 
-AxiosInstance.defaults.headers.common['Authorization'] = 'AUTH_TOKEN';
+AxiosInstance.interceptors.request.use(
+	async (config) => {
+		const user = auth.currentUser;
+		if (user) {
+			try {
+				const token = await user.getIdToken();
+				config.headers.Authorization = `Bearer ${token}`;
+			} catch (error) {
+				console.error('Error getting Firebase ID token:', error);
+			}
+		}
+		return config;
+	},
+	(error) => {
+		return Promise.reject(error);
+	}
+);
 
 export default AxiosInstance;
 
