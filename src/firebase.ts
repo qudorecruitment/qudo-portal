@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { getAuth, onAuthStateChanged } from 'firebase/auth';
 
 const firebaseConfig = {
 	apiKey: 'AIzaSyCkaAE1pwGPETLHvtcpxHj6chpQPKpgK44',
@@ -13,3 +13,21 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+
+let authReadyPromise: Promise<void> | null = null;
+
+export const waitForAuthReady = async (): Promise<void> => {
+	if (!authReadyPromise) {
+		authReadyPromise =
+			typeof auth.authStateReady === 'function'
+				? auth.authStateReady()
+				: new Promise<void>((resolve) => {
+						const unsubscribe = onAuthStateChanged(auth, () => {
+							unsubscribe();
+							resolve();
+						});
+					});
+	}
+
+	await authReadyPromise;
+};

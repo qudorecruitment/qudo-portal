@@ -1,4 +1,4 @@
-import { auth } from '@/firebase';
+import { auth, waitForAuthReady } from '@/firebase';
 import axios, { AxiosError } from 'axios';
 import { APIResult } from '../types/api-result';
 
@@ -13,6 +13,8 @@ const AxiosInstance = axios.create({
 
 AxiosInstance.interceptors.request.use(
 	async (config) => {
+		await waitForAuthReady();
+
 		const user = auth.currentUser;
 		if (user) {
 			try {
@@ -26,7 +28,7 @@ AxiosInstance.interceptors.request.use(
 	},
 	(error) => {
 		return Promise.reject(error);
-	}
+	},
 );
 
 export default AxiosInstance;
