@@ -3,7 +3,7 @@ import axios, { AxiosError } from 'axios';
 import { APIResult } from '../types/api-result';
 
 const AxiosInstance = axios.create({
-	baseURL: 'https://qudo-app-aurzu.ondigitalocean.app/',
+	baseURL: 'https://qudo-app-dmyb5.ondigitalocean.app/',
 	// baseURL: 'http://localhost:3000',
 	timeout: 10000,
 	headers: {
